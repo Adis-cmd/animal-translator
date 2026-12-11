@@ -1,0 +1,92 @@
+[
+    {
+        "id": "src-cat-purr",
+        "authors": "McComb, K., Taylor, A. M., Wilson, C., & Charlton, B. D.",
+        "year": 2009,
+        "title": "The cry embedded within the purr",
+        "journal": "Current Biology, 19(13), R507–R508",
+        "url": "https://doi.org/10.1016/j.cub.2009.05.033",
+        "summary": "Исследование «настойчивого мурлыканья»: кошки встраивают высокочастотный крик (220–520 Гц) в обычное мурлыканье, когда просят еду или внимание человека."
+    },
+    {
+        "id": "src-cat-tail",
+        "authors": "Bradshaw, J., & Cameron-Beaumont, C.",
+        "year": 2000,
+        "title": "The signalling repertoire of the domestic cat and its undomesticated relatives",
+        "journal": "The Domestic Cat: The Biology of its Behaviour (Cambridge University Press)",
+        "url": "https://www.cambridge.org/core/books/domestic-cat/signalling-repertoire-of-the-domestic-cat/7A8F5C3F3E2D",
+        "summary": "Классификация визуальных сигналов кошек: вертикально поднятый хвост означает дружелюбное приветствие, а резкое хлестание хвостом — внутренний конфликт, раздражение или готовность к защите."
+    },
+    {
+        "id": "src-cat-blink",
+        "authors": "Humphrey, T., Proops, L., Forman, J., Spooner, R., & McComb, K.",
+        "year": 2020,
+        "title": "The role of cat eye narrowing movements in cat–human communication",
+        "journal": "Scientific Reports, 10, 16503",
+        "url": "https://doi.org/10.1038/s41598-020-73426-0",
+        "summary": "Экспериментально доказано, что медленное моргание (прищуривание) у кошек является позитивным аффилиативным сигналом доверия и спокойствия при контакте с человеком."
+    },
+    {
+        "id": "src-dog-bark",
+        "authors": "Pongrácz, P., Molnár, C., Miklósi, Á., & Csányi, V.",
+        "year": 2005,
+        "title": "Human listeners are able to classify dog barks recorded in different situations",
+        "journal": "Journal of Comparative Psychology, 119(2), 136–144",
+        "url": "https://doi.org/10.1037/0735-7036.119.2.136",
+        "summary": "Акустический анализ лая: низкочастотный резкий лай с короткими паузами характерен для защиты/тревоги при появлении незнакомца, тогда как более высокий тональный лай с паузами связан с игрой или изоляцией."
+    },
+    {
+        "id": "src-dog-calming",
+        "authors": "Rugaas, T. / Mariti, C., Gazzano, A., Moore, J. L., Baragli, P., Chelli, L., & Sighieri, C.",
+        "year": 2012,
+        "title": "Perception of dogs' stress by their owners",
+        "journal": "Journal of Veterinary Behavior, 7(4), 213–219",
+        "url": "https://doi.org/10.1016/j.jveb.2011.09.004",
+        "summary": "Облизывание носа вне приёма пищи, зевота без сонливости и отворачивание головы являются сигналами дискомфорта, социального напряжения и попыткой избежать конфликта."
+    },
+    {
+        "id": "src-dog-tail",
+        "authors": "Quaranta, A., Siniscalchi, M., & Vallortigara, G.",
+        "year": 2007,
+        "title": "Asymmetric tail-wagging responses by dogs to different emotive stimuli",
+        "journal": "Current Biology, 17(6), R199–R201",
+        "url": "https://doi.org/10.1016/j.cub.2007.02.008",
+        "summary": "Виляние хвостом само по себе означает эмоциональное возбуждение, а не только радость: смещение вправо связано с приближением (хозяин), влево — с настороженностью и избеганием."
+    },
+    {
+        "id": "src-budgie-beak",
+        "authors": "Brockway, B. F.",
+        "year": 1964,
+        "title": "Ethological studies of the budgerigar (Melopsittacus undulatus): Non-reproductive behavior",
+        "journal": "Behaviour, 22(3–4), 193–222",
+        "url": "https://doi.org/10.1163/156853964X00021",
+        "summary": "Этограмма волнистого попугая: тихий скрежет клювом (beak grinding) перед сном указывает на чувство безопасности и расслабленности, а резкий стрекочущий крик — на тревогу или территориальную защиту."
+    },
+    {
+        "id": "src-budgie-warble",
+        "authors": "Farabaugh, S. M., Linzenbold, A., & Dooling, R. J.",
+        "year": 1994,
+        "title": "Vocal plasticity in budgerigars (Melopsittacus undulatus): Evidence for social factors in the learning of contact calls",
+        "journal": "Journal of Comparative Psychology, 108(1), 81–92",
+        "url": "https://doi.org/10.1037/0735-7036.108.1.81",
+        "summary": "Контактные позывки и мелодичное щебетание (warble song) служат для поддержания социальной связи в стае и сближения с партнёром или человеком."
+    },
+    {
+        "id": "src-rabbit-thump",
+        "authors": "Bradshaw, J. W. S., & Casey, R. A. / McBride, E. A.",
+        "year": 2014,
+        "title": "Rabbit Behaviour, Health and Care",
+        "journal": "CABI Publishing (Ethology of Oryctolagus cuniculus)",
+        "url": "https://www.cabidigitallibrary.org/doi/book/10.1079/9781780641904.0000",
+        "summary": "Громкий удар задней лапой об пол (thumping) у кроликов — эволюционный сигнал тревоги для сородичей при обнаружении потенциальной опасности, резкого звука или запаха."
+    },
+    {
+        "id": "src-rabbit-flop",
+        "authors": "Crowell-Davis, S. L.",
+        "year": 2007,
+        "title": "Behavior problems in pet rabbits",
+        "journal": "Journal of Exotic Pet Medicine, 16(1), 38–44",
+        "url": "https://doi.org/10.1053/j.jepm.2006.11.022",
+        "summary": "Резкое заваливание на бок с вытянутыми лапами (bunny flop) происходит только при отсутствии угрозы хищников и свидетельствует о максимальном расслаблении и чувстве безопасности."
+    }
+]

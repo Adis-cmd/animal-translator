@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Переводчик животных — этологический прототип</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <span class="badge">Прототип • Проверяемая база знаний</span>
+        <h1>Переводчик сигналов животных</h1>
+        <p class="subtitle">
+          Трактовка поведения и вокализации на основе этологических исследований с прозрачным расчётом уверенности.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="toggleMethodBtn" class="btn btn-secondary" type="button">
+          Как считается уверенность?
+        </button>
+        <button id="resetAdaptationBtn" class="btn btn-outline-danger" type="button">
+          Сбросить адаптацию (<span id="adaptationCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Методология (раскрываемый блок) -->
+    <section id="methodologyPanel" class="card info-panel hidden" aria-live="polite">
+      <div class="panel-header">
+        <h2>Как формируется уверенность и работают ограничения</h2>
+        <button id="closeMethodBtn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>Формула расчёта</h3>
+          <p>
+            Показатель уверенности — это <strong>степень соответствия наблюдаемого сигнала описанному в научной литературе паттерну</strong>, а не «чтение мыслей» животного:
+          </p>
+          <ul>
+            <li><strong>Базовый вес правила (60–86%)</strong> — задаётся из частоты описания паттерна в источниках.</li>
+            <li><strong>Совпадение признаков (+до 10%)</strong> — количество совпавших ключевых маркеров поведения и канала сигнала (звук/поза/движение).</li>
+            <li><strong>Совпадение контекста (+до 6%)</strong> — учёт ситуации (еда, незнакомец, время суток).</li>
+            <li><strong>Поправка адаптации (от −15% до +15%)</strong> — сдвиг на основе подтверждённой обратной связи.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Научные ограничения</h3>
+          <ul>
+            <li><strong>Потолок уверенности — 92%:</strong> даже при положительной обратной связи гипотеза не превращается в 100% факт, так как у любого сигнала остаются альтернативные причины (включая медицинские).</li>
+            <li><strong>Порог отсечения — 35%:</strong> если совпадений недостаточно, система сообщает о нехватке данных вместо генерации случайного ответа.</li>
+            <li><strong>Изоляция видов:</strong> правила кошек не применяются к собакам, птицам или кроликам.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Шаг 1: Выбор вида -->
+    <section class="card">
+      <div class="step-title">
+        <span class="step-num">1</span>
+        <h2>Выберите вид животного</h2>
+      </div>
+      <div id="speciesGrid" class="species-grid" role="radiogroup" aria-label="Вид животного"></div>
+      <p id="speciesSummary" class="species-summary"></p>
+    </section>
+
+    <!-- Шаг 2: Ввод сигнала и контекста -->
+    <section class="card">
+      <div class="step-title">
+        <span class="step-num">2</span>
+        <h2>Опишите сигнал и контекст</h2>
+      </div>
+
+      <div class="presets-bar">
+        <span class="presets-label">Быстрые примеры для выбранного вида:</span>
+        <div id="presetsContainer" class="presets-list"></div>
+      </div>
+
+      <form id="signalForm" class="signal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modalitySelect">Канал сигнала</label>
+            <select id="modalitySelect">
+              <option value="any">Любой / комбинированный</option>
+              <option value="vocal">Звук / вокализация</option>
+              <option value="posture">Поза / мимика</option>
+              <option value="motion">Движение / действие</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contextInput">Контекст ситуации <span class="muted">(где и что происходит)</span></label>
+            <input
+              type="text"
+              id="contextInput"
+              placeholder="Например: вечер, время кормления, пришёл незнакомец..."
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signalInput">Описание наблюдаемого сигнала *</label>
+          <textarea
+            id="signalInput"
+            rows="3"
+            placeholder="Опишите звук, позу или действие животного..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Расшифровать сигнал</button>
+          <button type="button" id="insufficientDemoBtn" class="btn btn-secondary">
+            Проверить случай «Недостаточно данных»
+          </button>
+          <button type="button" id="clearFormBtn" class="btn btn-ghost">Очистить</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Шаг 3: Результат -->
+    <section id="resultSection" class="result-section hidden" aria-live="polite">
+      <!-- Состояние загрузки -->
+      <div id="loadingState" class="card state-card hidden">
+        <div class="loader"></div>
+        <p>Сопоставляем сигнал с этологической базой выбранного вида...</p>
+      </div>
+
+      <!-- Состояние ошибки -->
+      <div id="errorState" class="card state-card error-card hidden">
+        <h3>Ошибка обработки</h3>
+        <p id="errorMessage"></p>
+      </div>
+
+      <!-- Состояние недостаточных данных -->
+      <div id="insufficientState" class="card state-card warning-card hidden">
+        <span class="status-pill warning">Недостаточно данных для надёжной трактовки</span>
+        <h3 id="insufficientTitle">Паттерн не найден в базе выбранного вида</h3>
+        <p id="insufficientReason"></p>
+        <div id="insufficientBreakdown" class="breakdown-box"></div>
+      </div>
+
+      <!-- Успешный результат -->
+      <div id="successState" class="hidden">
+        <!-- Разделение входных данных и ответа -->
+        <div class="card trace-card">
+          <h3>Разбор входных данных (что повлияло на ответ)</h3>
+          <div class="trace-grid">
+            <div class="trace-item">
+              <span class="trace-label">Вид животного</span>
+              <strong id="traceSpecies"></strong>
+            </div>
+            <div class="trace-item">
+              <span class="trace-label">Введённый сигнал</span>
+              <p id="traceSignal"></p>
+            </div>
+            <div class="trace-item">
+              <span class="trace-label">Контекст</span>
+              <p id="traceContext"></p>
+            </div>
+            <div class="trace-item">
+              <span class="trace-label">Применённые правила и признаки</span>
+              <ul id="traceRules"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Основная карточка трактовки + сравнение -->
+        <div class="comparison-grid">
+          <article class="card main-result-card">
+            <div class="result-top">
+              <span class="status-pill success">Основная гипотеза</span>
+              <div class="confidence-badge" id="confidenceBadge"></div>
+            </div>
+            <h3 id="mainInterpretation"></h3>
+            <p id="mainExplanation" class="explanation-text"></p>
+
+            <div class="confidence-meter-wrap">
+              <div class="confidence-meter-header">
+                <span>Уверенность модели</span>
+                <span id="confidencePercentText"></span>
+              </div>
+              <div class="confidence-bar">
+                <div id="confidenceFill" class="confidence-fill"></div>
+              </div>
+              <p id="confidenceFormulaText" class="formula-note"></p>
+            </div>
+
+            <!-- Блок адаптации -->
+            <div class="adaptation-box">
+              <h4>Адаптация веса правила (обратная связь)</h4>
+              <p class="adaptation-hint">
+                Обратная связь корректирует вес правила в пределах <strong>±15%</strong>, но не отменяет альтернативы и не делает гипотезу 100% фактом.
+              </p>
+              <div class="feedback-controls">
+                <select id="feedbackReasonSelect" aria-label="Обоснование корректировки">
+                  <option value="observation">Подтверждено повторным наблюдением в том же контексте (+5%)</option>
+                  <option value="ethology_source">Подтверждено дополнительным этологическим источником (+7%)</option>
+                  <option value="context_mismatch">Контекст не совпал с поведением в реальности (−6%)</option>
+                  <option value="alternative_confirmed">Подтвердилось альтернативное объяснение (−8%)</option>
+                </select>
+                <button id="applyFeedbackBtn" type="button" class="btn btn-secondary">
+                  Применить к весу
+                </button>
+              </div>
+              <p id="adaptationStatusNote" class="adaptation-note"></p>
+            </div>
+          </article>
+
+          <!-- Альтернативы и источники для сравнения -->
+          <div class="side-column">
+            <article class="card">
+              <h3>Альтернативные объяснения</h3>
+              <p class="muted small">Что ещё может означать этот сигнал:</p>
+              <ul id="alternativesList" class="alternatives-list"></ul>
+            </article>
+
+            <article class="card">
+              <h3>Проверяемые источники</h3>
+              <ul id="sourcesList" class="sources-list"></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="panel-header">
+        <h2>Журнал адаптации и сохранённых изменений</h2>
+        <span class="muted small">Сохраняется в localStorage • Можно сбросить в любой момент</span>
+      </div>
+      <div id="adaptationLogContainer">
+        <p class="muted">Изменений весов пока нет. Используются исходные значения из <code>data/rules.json</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
