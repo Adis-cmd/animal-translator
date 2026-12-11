@@ -1,0 +1,12 @@
+# VS Code
+.vscode/
+
+# ОС (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.bak
